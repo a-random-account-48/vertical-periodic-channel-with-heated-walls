@@ -1,0 +1,45 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      setExprFieldsDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+expressions
+(
+    T
+    {
+        field T;
+        variables
+        (
+            "T1 = 300"
+            "T2 = 310"
+            "y0 = 0"
+            "y1 = 1"
+        );
+
+        fieldMask
+        #{
+            true
+        #};
+
+        expression
+        #{
+            T1 + (T2 - T1)*(pos().y() - y0)/(y1 - y0)
+        #};
+    }
+);
+
+
+
+
+// ************************************************************************* //

@@ -1,0 +1,73 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p_rgh;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    bot_wall
+    {
+        type            fixedFluxPressure;
+        rho             rhok;
+        value           $internalField;
+    }
+
+    top_wall
+    {
+        type            fixedFluxPressure;
+        rho             rhok;
+        value           $internalField;
+    }
+    side_bot_mz
+    {
+        type            cyclic;
+    }
+    side_top_mz
+    {
+        type            cyclic;
+    }
+   
+    side_top_pz
+    {
+        type            cyclic;
+    }
+    side_bot_pz
+    {
+        type            cyclic;
+    }
+
+    in_out_bot_mx
+    {
+        type 		cyclic;
+    }
+    in_out_bot_px
+    {
+        type 		cyclic;
+    }
+    in_out_top_mx
+    {
+        type 		cyclic;
+    }
+    in_out_top_px
+    {
+        type 		cyclic;
+    }
+}
+
+
+// ************************************************************************* //

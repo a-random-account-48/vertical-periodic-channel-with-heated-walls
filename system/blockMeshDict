@@ -1,0 +1,127 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2012                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+convertToMeters 1;
+
+// 2pi x 2 x pi
+
+Lx 6.28313853071796;
+Lh 1;
+Ly 2;
+Lz 3.14159265358979;
+
+vertices
+(
+    	(0 	0 	0)		//0	
+    	($Lx 	0 	0)		//1          
+    	(0 	$Lh 	0)		//2
+    	($Lx 	$Lh 	0)		//3
+    	(0 	$Ly 	0)		//4
+    	($Lx 	$Ly 	0)		//5
+    	(0 	0 	$Lz)		//6
+    	($Lx 	0 	$Lz)		//7
+    	(0 	$Lh 	$Lz)		//8
+    	($Lx 	$Lh 	$Lz)		//9
+    	(0 	$Ly 	$Lz)		//10
+    	($Lx 	$Ly 	$Lz)		//11
+);
+
+// Cells 88 x 88 x 60
+
+blocks
+(
+    hex (0 1 3 2 6 7 9 8) (88 44 60) simpleGrading (1 10 1)
+    hex (2 3 5 4 8 9 11 10) (88 44 60) simpleGrading (1 0.1 1)
+);
+
+edges
+(
+);
+
+// mz -> "minus z" ie lower value, pz -> "plus z" ie higher value. same logic for px and mx.
+
+boundary
+(
+    bot_wall
+    {
+        type            wall;
+        faces           ((0 1 7 6));
+    }
+    top_wall
+    {
+        type            wall;
+        faces           ((4 10 11 5));
+    }
+
+    side_bot_mz
+    {
+        type            cyclic;
+        neighbourPatch  side_bot_pz;
+        faces           ((0 2 3 1));
+    }
+    side_bot_pz
+    {
+        type            cyclic;
+        neighbourPatch  side_bot_mz;
+        faces           ((6 7 9 8));
+    }
+
+    side_top_mz
+    {
+        type            cyclic;
+        neighbourPatch  side_top_pz;
+        faces           ((2 4 5 3));
+    }
+    side_top_pz
+    {
+        type            cyclic;
+        neighbourPatch  side_top_mz;
+        faces           ((8 9 11 10));
+    }
+
+    in_out_bot_px
+    {
+        type            cyclic;
+        neighbourPatch  in_out_bot_mx;
+        faces           ((1 3 9 7));
+    }
+    in_out_bot_mx
+    {
+        type            cyclic;
+        neighbourPatch  in_out_bot_px;
+        faces           ((0 6 8 2));
+    }
+
+    in_out_top_px
+    {
+        type            cyclic;
+        neighbourPatch  in_out_top_mx;
+        faces           ((3 5 11 9));
+    }
+    in_out_top_mx
+    {
+        type            cyclic;
+        neighbourPatch  in_out_top_px;
+        faces           ((2 8 10 4));
+    }
+);
+
+mergePatchPairs
+(
+);
+
+// ************************************************************************* //
+
